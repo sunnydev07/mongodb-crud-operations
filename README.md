@@ -113,6 +113,11 @@ mongosh crudLabDB scripts/04_update_many.js         # UPDATE (Multiple)
 mongosh crudLabDB scripts/05_delete_operations.js   # DELETE
 ```
 
+### 4. Run All Scripts on Windows
+```bat
+test\run_crud_tests.bat
+```
+
 ---
 
 ## CRUD Operations Breakdown
@@ -169,7 +174,8 @@ mongosh crudLabDB scripts/05_delete_operations.js   # DELETE
 5. **Prevent duplicate tag**: Use `$addToSet` to add `"electronics"` to Product 5 without duplication.
 6. **Increment numeric field**: Increase stock of Product 6 by 20.
 7. **Decrement numeric field**: Decrease stock of Product 6 by 5 (`$inc: { stock: -5 }`).
-8. **Combined multi-operator update**: Apply `$set`, `$inc`, and `$push` simultaneously on Product 10:
+8. **Remove a field**: Remove the `rating` field from Product 7 (`$unset: { rating: "" }`).
+9. **Combined multi-operator update**: Apply `$set`, `$inc`, and `$push` simultaneously on Product 10:
    ```javascript
    db.products.updateOne(
      { productId: 10 },
